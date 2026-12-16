@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings — Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+  .settings-wrap { max-width: 640px; margin: 0 auto; padding: 40px 5% 80px; }
+  .settings-wrap h1 { font-size: 38px; margin-bottom: 8px; }
+  .settings-wrap > p { color: var(--text-muted); font-size: 13px; margin-bottom: 28px; }
+
+  .card {
+    background: var(--dark-3); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 28px; margin-bottom: 24px;
+  }
+  .card h2 { font-size: 22px; margin-bottom: 18px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 6px;
+  }
+  .form-group input {
+    width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+    color: #fff; font-size: 14px; outline: none;
+  }
+  .form-group input:focus { border-color: var(--green-light); }
+  .btn-primary {
+    padding: 12px 22px; background: var(--green); color: #fff;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--green-light); }
+  .hint { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-wrap">
+  <h1>Settings</h1>
+  <p>Change your admin username and password.</p>
+
+  <!-- Change username -->
+  <div class="card">
+    <h2>Change Username</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="username">
+      <div class="form-group">
+        <label>New Username</label>
+        <input type="text" name="new_username" required minlength="3"
+               value="{{ current_user.username }}">
+      </div>
+      <div class="form-group">
+        <label>Current Password (to confirm)</label>
+        <input type="password" name="current_password" required>
+      </div>
+      <button type="submit" class="btn-primary">Update Username</button>
+    </form>
+  </div>
+
+  <!-- Change password -->
+  <div class="card">
+    <h2>Change Password</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="password">
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" name="current_password" required>
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" name="new_password" required minlength="6">
+        <div class="hint">At least 6 characters.</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input type="password" name="confirm_password" required minlength="6">
+      </div>
+      <button type="submit" class="btn-primary">Update Password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

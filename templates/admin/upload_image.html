@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Image — Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+  .form-wrap { max-width: 560px; margin: 0 auto; padding: 40px 5% 80px; }
+  .form-wrap h1 { font-size: 38px; margin-bottom: 8px; }
+  .form-wrap > p { color: var(--text-muted); font-size: 13px; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 6px;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="file"] {
+    width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+    color: #fff; font-size: 14px; outline: none;
+  }
+  .form-group input:focus { border-color: var(--green-light); }
+  .form-group input[type="file"] { padding: 10px; }
+  .btn-primary {
+    padding: 13px 24px; background: var(--green); color: #fff;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--green-light); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-wrap">
+  <h1>Upload Image</h1>
+  <p>PNG, JPG, JPEG, GIF, WEBP · Max 16 MB</p>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Image Title (optional)</label>
+      <input type="text" name="title" placeholder="e.g. Team huddle">
+    </div>
+    <div class="form-group">
+      <label>Image File *</label>
+      <input type="file" name="image_file" accept="image/*" required>
+    </div>
+    <button type="submit" class="btn-primary">Upload</button>
+    <a href="{{ url_for('admin_images') }}" style="margin-left:12px; color:var(--text-muted); text-decoration:none; font-size:13px;">Cancel</a>
+  </form>
+</div>
+{% endblock %}

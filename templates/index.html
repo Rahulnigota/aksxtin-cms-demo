@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}AKSXTIN FC — Home{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero {
+    height: 80vh; min-height: 500px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=1600&q=80') center/cover;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 0 20px;
+  }
+  .hero h1 { font-size: clamp(52px, 10vw, 110px); line-height: 0.9; margin-bottom: 16px; }
+  .hero h1 .accent { color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.7); max-width: 520px; margin: 0 auto 32px; }
+  .btn { padding: 14px 30px; border-radius: 8px; font-size: 14px; font-weight: 600;
+         letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+         display: inline-block; }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-light); }
+
+  section { padding: 80px 5%; }
+  .section-title { font-size: clamp(36px, 6vw, 64px); line-height: 0.95; margin-bottom: 20px; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+                   color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 40px;
+  }
+  .gallery-item { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr);
+               gap: 20px; margin-top: 40px; }
+  .blog-card {
+    background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 24px; text-decoration: none;
+  }
+  .blog-card h3 { font-size: 22px; margin-bottom: 8px; }
+  .blog-card .date { font-size: 11px; color: var(--gold);
+                     text-transform: uppercase; letter-spacing: 1px; }
+  .blog-card p { font-size: 13px; color: rgba(255,255,255,0.55);
+                 margin-top: 12px; line-height: 1.6; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr);
+               gap: 16px; margin-top: 40px; }
+  .stat-box { background: var(--dark-3); border: 1px solid rgba(255,255,255,0.06);
+              border-radius: 10px; padding: 24px; text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px;
+              color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text-muted);
+                text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+
+  @media (max-width: 768px) {
+    .gallery-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid, .blog-grid, .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div>
+    <h1>AKSXTIN <span class="accent">FC</span></h1>
+    <p>Where passion meets discipline. Train with purpose, compete with pride.</p>
+    <a href="#gallery" class="btn btn-primary">Explore the Club</a>
+  </div>
+</header>
+
+<section id="stats">
+  <p class="section-label">By the Numbers</p>
+  <h2 class="section-title">Club Stats</h2>
+  <div class="stats-row stagger">
+    <div class="stat-box">
+      <div class="stat-num" data-counter="200">200+</div>
+      <div class="stat-label">Players Trained</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-counter="3">3</div>
+      <div class="stat-label">Programs</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-counter="10">10+</div>
+      <div class="stat-label">Expert Coaches</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-counter="1">1</div>
+      <div class="stat-label">Year of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="reveal">
+    <p class="section-label">On the Pitch</p>
+    <h2 class="section-title">Gallery</h2>
+  </div>
+
+  {% if gallery_images %}
+    <div class="gallery-grid stagger">
+      {% for img in gallery_images %}
+        <div class="gallery-item">
+          <img src="{{ img.filepath }}" alt="{{ img.title }}">
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:var(--text-muted); margin-top:20px;">
+      No images yet. <a href="{{ url_for('upload_image') }}" style="color:var(--gold);">Upload the first one →</a>
+    </p>
+  {% endif %}
+</section>
+
+<section id="blog">
+  <div class="reveal">
+    <p class="section-label">Latest News</p>
+    <h2 class="section-title">From the Stories</h2>
+  </div>
+
+  {% if recent_blogs %}
+    <div class="blog-grid stagger">
+      {% for blog in recent_blogs %}
+        <a class="blog-card" href="{{ url_for('blog_detail', slug=blog.slug) }}">
+          <div class="date">{{ blog.created_at.strftime('%d %b %Y') }}</div>
+          <h3>{{ blog.title }}</h3>
+          <p>{{ blog.content[:120] | striptags }}...</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:var(--text-muted); margin-top:20px;">No blog posts yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

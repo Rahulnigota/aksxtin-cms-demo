@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Blogs — Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+  .admin-wrap { padding: 40px 5% 80px; }
+  .admin-header { display: flex; justify-content: space-between;
+                  align-items: center; flex-wrap: wrap; gap: 16px;
+                  margin-bottom: 28px; }
+  .admin-header h1 { font-size: 38px; }
+  .btn-primary {
+    padding: 10px 20px; background: var(--green); color: #fff;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--green-light); }
+
+  table { width: 100%; border-collapse: collapse;
+          background: var(--dark-3); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 14px 16px; text-align: left;
+           border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
+  th { background: var(--dark-2); font-size: 11px; text-transform: uppercase;
+       letter-spacing: 1px; color: var(--text-muted); }
+  td .actions { display: flex; gap: 8px; }
+  .badge { padding: 3px 8px; border-radius: 4px; font-size: 10px;
+           text-transform: uppercase; letter-spacing: 1px; }
+  .badge.published { background: #14532d; color: #86efac; }
+  .badge.draft { background: #44403c; color: #d6d3d1; }
+  .btn-sm {
+    padding: 5px 10px; border-radius: 5px; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+    text-decoration: none; border: 1px solid transparent;
+  }
+  .btn-edit { color: var(--gold); border-color: rgba(245,197,24,0.3); }
+  .btn-edit:hover { background: rgba(245,197,24,0.1); }
+  .btn-del { color: #fca5a5; border-color: #7f1d1d; background: transparent; }
+  .btn-del:hover { background: #7f1d1d; color: #fff; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+  <div class="admin-header">
+    <h1>Stories Posts</h1>
+    <a class="btn-primary" href="{{ url_for('new_blog') }}">+ New Post</a>
+  </div>
+
+  {% if blogs %}
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for blog in blogs %}
+          <tr>
+            <td>{{ blog.title }}</td>
+            <td>
+              {% if blog.published %}
+                <span class="badge published">Published</span>
+              {% else %}
+                <span class="badge draft">Draft</span>
+              {% endif %}
+            </td>
+            <td>{{ blog.created_at.strftime('%d %b %Y') }}</td>
+            <td>
+              <div class="actions">
+                <a class="btn-sm btn-edit" href="{{ url_for('edit_blog', blog_id=blog.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete_blog', blog_id=blog.id) }}"
+                      onsubmit="return confirm('Delete this post?');">
+                  <button type="submit" class="btn-sm btn-del">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="color:var(--text-muted);">No blog posts yet. Click "+ New Post".</p>
+  {% endif %}
+</div>
+{% endblock %}
